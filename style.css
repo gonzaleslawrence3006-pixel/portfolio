@@ -320,6 +320,14 @@ kbd {
   text-align: center;
 }
 
+/* Solid black header for CLI-only Disk-Scheduling-Simulator */
+.project-thumb-wrap.cli-thumb {
+  height: 145px;
+  background-color: #000000;
+  border-bottom: 1px solid var(--border);
+  cursor: default;
+}
+
 .project-body {
   padding: 1.15rem;
   display: flex;
