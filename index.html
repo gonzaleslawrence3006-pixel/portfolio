@@ -3,88 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lawrence Gonzales | IT Student &amp; Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Lawrence Gonzales, an IT student in the Philippines building practical applications with Python, C++, Java, HTML, and CSS.">
+  <title>Lawrence Gonzales | Interactive Resume &amp; IT Student Portfolio</title>
+  <meta name="description" content="Interactive resume and developer portfolio of Lawrence Gonzales, an IT student in the Philippines building practical applications with Python, C++, Java, HTML, and CSS.">
 
-  <!-- Open Graph tags for link previews on Facebook, LinkedIn, Discord -->
-  <meta property="og:title" content="Lawrence Gonzales | IT Student Portfolio">
-  <meta property="og:description" content="Explore projects by Lawrence Gonzales including DiscPro, Disk Scheduling Simulator, and ELEKSYON28 Linear Algebra.">
+  <!-- Open Graph tags for social link previews -->
+  <meta property="og:title" content="Lawrence Gonzales | Interactive Resume">
+  <meta property="og:description" content="IT student portfolio featuring DiscPro, Disk-Scheduling-Simulator, and ELEKSYON28_Linear_Algebra.">
   <meta property="og:type" content="website">
 
-  <!-- Optional: Add your Google Search Console verification meta tag here later -->
+  <!-- Optional: Add Google Search Console verification meta tag here -->
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header">
+  <!-- Top Navigation (Hidden in Print/PDF) -->
+  <header class="site-header no-print">
     <nav class="container nav-bar" aria-label="Primary navigation">
-      <a href="#" class="logo">Lawrence<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a href="#top" class="logo">Lawrence<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#summary" data-section="summary">Summary</a></li>
+        <li><a href="#projects" data-section="projects">Projects</a></li>
+        <li><a href="#skills" data-section="skills">Skills</a></li>
+        <li><a href="#experience" data-section="experience">Education</a></li>
+        <li><a href="#contact" data-section="contact">Contact</a></li>
       </ul>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-sm btn-secondary" id="printBtn" title="Shortcut: P">
+          Print / Save PDF
+        </button>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero container">
-      <p class="eyebrow">IT Student &bull; Philippines</p>
-      <h1>Hi, I'm Lawrence Gonzales.</h1>
-      <p class="lead">
-        IT student building practical applications with
-        <strong>Python, C++, Java, HTML, CSS, etc.</strong>
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Projects</a>
-        <a href="https://github.com/gonzaleslawrence3006-pixel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
+  <main id="top" class="container resume-shell">
+
+    <!-- Resume Header / Hero -->
+    <section id="summary" class="resume-header section-target">
+      <div class="header-main">
+        <div class="avatar-frame" title="Add images/profile.jpg to display your photo">
+          <img src="images/profile.jpg" alt="Lawrence Gonzales" class="avatar-img" data-fallback="LG">
+        </div>
+        <div class="header-text">
+          <p class="eyebrow">IT Student &bull; Philippines</p>
+          <h1>Lawrence Gonzales</h1>
+          <p class="lead">
+            IT student building practical applications with
+            <strong>Python, C++, Java, HTML, and CSS</strong>. Focused on strong fundamentals in
+            Networking, Data Structures &amp; Algorithms (DSA), OOP, and Web Fundamentals.
+          </p>
+          <div class="quick-contacts">
+            <button type="button" class="chip-btn" id="copyEmailBtn" data-copy="gonzaleslawrence3006@gmail.com">
+              gonzaleslawrence3006@gmail.com <span class="chip-hint">(Copy)</span>
+            </button>
+            <a href="https://github.com/gonzaleslawrence3006-pixel" target="_blank" rel="noopener noreferrer" class="chip-link">
+              GitHub
+            </a>
+            <a href="https://facebook.com/lawrence.gonzales.10" target="_blank" rel="noopener noreferrer" class="chip-link">
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="shortcut-bar no-print" aria-label="Keyboard shortcuts">
+        <span>Shortcuts:</span>
+        <kbd>1</kbd>–<kbd>5</kbd> Jump sections
+        <kbd>P</kbd> Print / PDF
+        <kbd>Esc</kbd> Close preview
       </div>
     </section>
 
     <!-- Featured Projects Section -->
-    <section id="projects" class="section container">
-      <h2>Featured Projects</h2>
-      <div class="projects-grid">
+    <section id="projects" class="resume-section section-target">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <div class="filter-bar no-print" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all">All (3)</button>
+          <button type="button" class="filter-btn" data-filter="python">Python</button>
+          <button type="button" class="filter-btn" data-filter="web">HTML / CSS</button>
+          <button type="button" class="filter-btn" data-filter="systems">OS &amp; Math</button>
+        </div>
+      </div>
 
-        <article class="card">
-          <h3>DiscPro</h3>
-          <p class="card-tag">HTML / CSS</p>
-          <p>
-            A multi-vendor near-expiry discount system designed for local small
-            businesses and communities.
-          </p>
-          <a href="https://github.com/gonzaleslawrence3006-pixel/DiscPro" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub &rarr;</a>
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- DiscPro -->
+        <article class="project-card" data-category="web">
+          <div class="project-thumb-wrap" data-lightbox-src="images/discpro.png" data-lightbox-title="DiscPro — Multi-Vendor Discount System">
+            <img src="images/discpro.png" alt="DiscPro screenshot" class="project-thumb" data-fallback="DiscPro Preview">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>DiscPro</h3>
+              <span class="tag">HTML / CSS</span>
+            </div>
+            <p class="project-summary">
+              A multi-vendor near-expiry discount system designed for local small businesses and communities.
+            </p>
+            <div class="project-details" id="details-discpro" hidden>
+              <ul>
+                <li>Structured multi-page layout using semantic HTML and external CSS stylesheets.</li>
+                <li>Focused on clean browsing of discounted near-expiry goods for community buyers and small vendors.</li>
+                <li>Designed for readability and simple navigation across product views.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="text-btn expand-btn no-print" aria-expanded="false" aria-controls="details-discpro">
+                Show details
+              </button>
+              <a href="https://github.com/gonzaleslawrence3006-pixel/DiscPro" target="_blank" rel="noopener noreferrer" class="card-link">
+                GitHub &rarr;
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>Disk-Scheduling-Simulator</h3>
-          <p class="card-tag">Python</p>
-          <p>
-            An interactive simulator demonstrating operating system disk scheduling
-            algorithms (Platform Tech Final Project).
-          </p>
-          <a href="https://github.com/gonzaleslawrence3006-pixel/Disk-Scheduling-Simulator" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub &rarr;</a>
+        <!-- Disk-Scheduling-Simulator -->
+        <article class="project-card" data-category="python systems">
+          <div class="project-thumb-wrap" data-lightbox-src="images/disk-simulator.png" data-lightbox-title="Disk-Scheduling-Simulator — Platform Tech Final Project">
+            <img src="images/disk-simulator.png" alt="Disk-Scheduling-Simulator screenshot" class="project-thumb" data-fallback="Disk Simulator Preview">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>Disk-Scheduling-Simulator</h3>
+              <span class="tag">Python</span>
+            </div>
+            <p class="project-summary">
+              An interactive simulator demonstrating operating system disk scheduling algorithms (Platform Tech Final Project).
+            </p>
+            <div class="project-details" id="details-disk" hidden>
+              <ul>
+                <li>Models disk head movement and seek sequences across scheduling strategies including SCAN (elevator).</li>
+                <li>Built to visualize how operating systems optimize read/write queue order.</li>
+                <li>Developed and defended as a final project for Platform Technologies.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="text-btn expand-btn no-print" aria-expanded="false" aria-controls="details-disk">
+                Show details
+              </button>
+              <a href="https://github.com/gonzaleslawrence3006-pixel/Disk-Scheduling-Simulator" target="_blank" rel="noopener noreferrer" class="card-link">
+                GitHub &rarr;
+              </a>
+            </div>
+          </div>
         </article>
 
-        <article class="card">
-          <h3>ELEKSYON28_Linear_Algebra</h3>
-          <p class="card-tag">Python</p>
-          <p>
-            Applied linear algebra project built in Python.
-          </p>
-          <a href="https://github.com/gonzaleslawrence3006-pixel/ELEKSYON28_Linear_Algebra" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub &rarr;</a>
+        <!-- ELEKSYON28_Linear_Algebra -->
+        <article class="project-card" data-category="python systems">
+          <div class="project-thumb-wrap" data-lightbox-src="images/eleksyon28.png" data-lightbox-title="ELEKSYON28_Linear_Algebra — Applied Python Project">
+            <img src="images/eleksyon28.png" alt="ELEKSYON28_Linear_Algebra screenshot" class="project-thumb" data-fallback="ELEKSYON28 Preview">
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3>ELEKSYON28_Linear_Algebra</h3>
+              <span class="tag">Python</span>
+            </div>
+            <p class="project-summary">
+              Applied linear algebra project built in Python.
+            </p>
+            <div class="project-details" id="details-eleksyon" hidden>
+              <ul>
+                <li>Applies matrix/vector concepts programmatically in Python.</li>
+                <li>Connects mathematical modeling from coursework directly to executable code.</li>
+                <li>Hosted publicly for transparent code review and documentation.</li>
+              </ul>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="text-btn expand-btn no-print" aria-expanded="false" aria-controls="details-eleksyon">
+                Show details
+              </button>
+              <a href="https://github.com/gonzaleslawrence3006-pixel/ELEKSYON28_Linear_Algebra" target="_blank" rel="noopener noreferrer" class="card-link">
+                GitHub &rarr;
+              </a>
+            </div>
+          </div>
         </article>
 
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section container">
-      <h2>Tech Stack &amp; Focus</h2>
+    <!-- Tech Stack & Core Focus -->
+    <section id="skills" class="resume-section section-target">
+      <h2>Tech Stack &amp; Core Focus</h2>
       <div class="skills-grid">
-        <div class="skill-group">
+        <div class="skill-card">
           <h3>Languages</h3>
           <ul class="pill-list">
             <li>Python</li>
@@ -94,7 +198,7 @@
             <li>CSS</li>
           </ul>
         </div>
-        <div class="skill-group">
+        <div class="skill-card">
           <h3>Core Focus</h3>
           <ul class="pill-list">
             <li>Networking</li>
@@ -106,19 +210,64 @@
       </div>
     </section>
 
+    <!-- Education & Relevant Coursework -->
+    <section id="experience" class="resume-section section-target">
+      <h2>Education &amp; Coursework</h2>
+      <article class="timeline-card">
+        <div class="timeline-head">
+          <div>
+            <h3>Information Technology (IT) Student</h3>
+            <p class="muted">Philippines &bull; Active Coursework</p>
+          </div>
+          <span class="tag">Present</span>
+        </div>
+        <p class="timeline-summary">
+          Building hands-on software projects while strengthening foundations in programming, systems, and web development.
+        </p>
+        <div class="project-details" id="details-edu" hidden>
+          <ul>
+            <li><strong>Programming &amp; Design:</strong> Python, C++ (multi-file builds, linked lists, arrays), Java, OOP principles.</li>
+            <li><strong>Systems &amp; Math:</strong> Operating Systems concepts (disk scheduling), Networking, Discrete Mathematics, Linear Algebra.</li>
+            <li><strong>Web Development:</strong> Semantic HTML, responsive CSS, static deployment with GitHub and Vercel.</li>
+          </ul>
+        </div>
+        <button type="button" class="text-btn expand-btn no-print" aria-expanded="false" aria-controls="details-edu">
+          Show coursework details
+        </button>
+      </article>
+    </section>
+
     <!-- Contact Section -->
-    <section id="contact" class="section container contact-section">
+    <section id="contact" class="resume-section section-target contact-section">
       <h2>Get in Touch</h2>
-      <div class="contact-links">
-        <a href="mailto:gonzaleslawrence3006@gmail.com" class="btn btn-primary">gonzaleslawrence3006@gmail.com</a>
+      <p class="muted">Open to collaborations, student developer projects, and learning opportunities.</p>
+      <div class="contact-actions">
+        <button type="button" class="btn btn-primary" id="copyEmailFooterBtn" data-copy="gonzaleslawrence3006@gmail.com">
+          Copy Email Address
+        </button>
+        <a href="mailto:gonzaleslawrence3006@gmail.com" class="btn btn-secondary">Open Mail App</a>
         <a href="https://facebook.com/lawrence.gonzales.10" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Facebook</a>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer container">
-    <p>&copy; 2026 Lawrence Gonzales. Built with HTML &amp; CSS.</p>
+    <p>&copy; 2026 Lawrence Gonzales. Hosted on Vercel.</p>
   </footer>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <!-- Image Preview Lightbox Modal -->
+  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxTitle" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
